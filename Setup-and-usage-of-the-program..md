@@ -4,8 +4,13 @@ To be written in the very near future, right now a placeholder.
 If you have an Intel processor, check the [Intel Ark](https://ark.intel.com/) page for your processor, and check that Intel Virtualization Technology for Directed I/O (VT-d) says Yes, like below:
 ![](https://i.imgur.com/TIqrKJ1.png)
 
+
 AMD doesn't seem to have a similar site to ARK, but, you can check this [Wikipedia page](https://en.wikipedia.org/wiki/List_of_IOMMU-supporting_hardware) to see if your processor supports it. Most AMD processors seem to support it.
+
 # Setup VFIO for Your Soundcard
+With that out of the way, now we need to prevent the regular sound card driver from loading, and then before running the virtual machine, load the vfio module.
+
+First, we'll need to edit the grub config.
 
 # Setup qemu Virtual Machine
 
