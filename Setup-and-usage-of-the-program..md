@@ -39,6 +39,11 @@ and for AMD you'll instead want to use:
 After the pci-stub.ids argument. Here's a picture of my grub file for reference:
 ![](https://i.imgur.com/BGLkXhA.png)
 
+Now, run:
+
+`sudo update-grub`
+
+And on your next boot, the sound card will be loaded with the pci-stub module. From here, we can now get to setting up qemu.
 
 # Setup qemu Virtual Machine
 
