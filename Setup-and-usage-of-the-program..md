@@ -1,4 +1,4 @@
-To be written in the very near future, right now a placeholder.
+This is a guide to setting up vfio, creating a virtual machine, and eventually using QemuHDADump. You can pick and choose the parts you need, as this may be too much info for some. If you feel I haven't been comprehensive enough and need help, feel free to email me at conmanx360@gmail.com . I will try to answer questions as best as I can. If you want the fastest results, I would recommend you Google for what you need, because there are many other articles on this stuff out there.
 
 # Check if Your Processor Supports VFIO
 If you have an Intel processor, check the [Intel Ark](https://ark.intel.com/) page for your processor, and check that Intel Virtualization Technology for Directed I/O (VT-d) says Yes, like below:
