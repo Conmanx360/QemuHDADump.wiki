@@ -1,7 +1,7 @@
 To be written in the very near future, right now a placeholder.
 
 # Check if Your Processor Supports VFIO
-
+![](https://i.imgur.com/iJ0yoPT.png)
 # Setup VFIO for Your Soundcard
 
 # Setup qemu Virtual Machine
