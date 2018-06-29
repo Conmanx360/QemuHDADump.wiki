@@ -19,12 +19,24 @@ As you can see, my Creative Labs SB Recon3D (which is a Sound Blaster Z) has the
 
 You can also see the numbers [1102:0012], which is the pci-id. The first four digits are the vendor, and the last four are the device. This really doesn't matter in our case, but it's good information to know.
 
-Now, with that out of the way, we'll need to edit our grub.cfg to load the module "pci-stub" to the sound card on boot up to prevent it from being used by anything else. Here's what I have in my grub config so far:
+Now, with that out of the way, we'll need to edit our grub config to load the module "pci-stub" to the sound card on boot up to prevent it from being used by anything else. To do this, we'll need to edit the file 'grub' located in '/etc/default'. You'll need superuser to do this, and you can use whatever your favorite text editor is. Edit the line
+`GRUB_CMDLINE_LINUX_DEFAULT=` and at the end of the arguments in quotations, add:
+
+`pci-stub.ids=your:pci-id`
+  
+Here's what I have in my grub config for example:
 
 `GRUB_CMDLINE_LINUX_DEFAULT="nomodeset quiet splash pci-stub.ids=1102:0012"`
 
+Now, if you have an Intel processor, you'll also want to add:
 
+`intel_iommu=on`
 
+and for AMD you'll instead want to use:
+
+`amd_iommu=on`
+
+After the pci-stub.ids argument.
 
 
 # Setup qemu Virtual Machine
