@@ -43,7 +43,7 @@ Now, run:
 
 `sudo update-grub`
 
-And on your next boot, the sound card will be loaded with the pci-stub module. From here, we can now get to setting up qemu.
+And on your next boot, the sound card will be loaded with the pci-stub module. From here, we can now get to setting up qemu. To undo this, just edit the 'etc/default/grub' file, remove the added arguments, and run 'sudo update-grub' again.
 
 # Setup qemu Virtual Machine
 
