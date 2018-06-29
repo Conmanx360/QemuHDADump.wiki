@@ -36,7 +36,8 @@ and for AMD you'll instead want to use:
 
 `amd_iommu=on`
 
-After the pci-stub.ids argument.
+After the pci-stub.ids argument. Here's a picture of my grub file for reference:
+![](https://i.imgur.com/BGLkXhA.png)
 
 
 # Setup qemu Virtual Machine
