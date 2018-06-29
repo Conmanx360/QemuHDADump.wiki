@@ -9,3 +9,4 @@ To be written in the very near future, right now a placeholder.
 # Run the Program
 
 # Optional: Send me the Dump for Creative Sound Cards
+Here's the page on how to send me a dump [page](https://github.com/Conmanx360/QemuHDADump/wiki/For-Creative-cards:-How-to-send-me-a-dump)
