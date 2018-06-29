@@ -14,6 +14,7 @@ First, we'll need to get the slot number for your sound card, which you can get 
 ![](https://i.imgur.com/EuPD6C9.png)
 
 As you can see, my Creative Labs SB Recon3D (which is a Sound Blaster Z) has the slot number of "07:00.0". If you're interested in what this means, from the lspci man page:
+
 `The name of the slot where the device resides ([domain:]bus:device.function).`
 
 
