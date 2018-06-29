@@ -10,7 +10,13 @@ AMD doesn't seem to have a similar site to ARK, but, you can check this [Wikiped
 # Setup VFIO for Your Soundcard
 With that out of the way, now we need to prevent the regular sound card driver from loading, and then before running the virtual machine, load the vfio module.
 
-First, we'll need to edit the grub config.
+First, we'll need to get the slot number for your sound card, which you can get by running lspci -nn, an example of my output is below:
+![](https://i.imgur.com/EuPD6C9.png)
+
+As you can see, my Creative Labs SB Recon3D (which is a Sound Blaster Z) has the slot number of "07:00.0". If you're interested in what this means, from the lspci man page:
+`The name of the slot where the device resides ([domain:]bus:device.function).`
+
+
 
 # Setup qemu Virtual Machine
 
