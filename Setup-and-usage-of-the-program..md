@@ -8,7 +8,7 @@ If you have an Intel processor, check the [Intel Ark](https://ark.intel.com/) pa
 AMD doesn't seem to have a similar site to ARK, but, you can check this [Wikipedia page](https://en.wikipedia.org/wiki/List_of_IOMMU-supporting_hardware) to see if your processor supports it. Most AMD processors seem to support it.
 
 # Setup VFIO for Your Soundcard
-With that out of the way, now we need to prevent the regular sound card driver from loading, and then before running the virtual machine, load the vfio module.
+With that out of the way, now we need to prevent the regular sound card module from loading, and then before running the virtual machine, load the vfio module.
 
 First, we'll need to get the slot number and pci-id for your sound card, which you can get by running lspci -nn, an example of my output is below:
 ![](https://i.imgur.com/EuPD6C9.png)
