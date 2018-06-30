@@ -7,6 +7,7 @@ If you have an Intel processor, check the [Intel Ark](https://ark.intel.com/) pa
 
 AMD doesn't seem to have a similar site to ARK, but, you can check this [Wikipedia page](https://en.wikipedia.org/wiki/List_of_IOMMU-supporting_hardware) to see if your processor supports it. Most AMD processors seem to support it.
 
+If your processor doesn't support it, then you won't be able to get the traces or use pci passthrough.
 # Setup VFIO for Your Soundcard
 With that out of the way, now we need to prevent the regular sound card module from loading, and then before running the virtual machine, load the vfio module.
 
