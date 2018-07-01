@@ -96,7 +96,7 @@ First, we're going to want to create a hard drive image for our virtual machine.
 
 `qemu-img create -f qcow2 virtual-machine.img 20G`
 
-This creates a 
+This creates a 20 gigabyte qcow2 disk image that I've named 'virtual-machine'. You can rename it to whatever you want. Just make sure you make it big enough to install whatever operating system you're going to be using. 
 
 # Run the Program
 
