@@ -98,6 +98,14 @@ First, we're going to want to create a hard drive image for our virtual machine.
 
 This creates a 20 gigabyte qcow2 disk image that I've named 'virtual-machine'. You can rename it to whatever you want. Just make sure you make it big enough to install whatever operating system you're going to be using. 
 
+Now, to startup qemu, you'll need an iso for the operating system that you plan to install. In this case, I downloaded the one for Windows 10 from Microsoft's website. Run qemu with this command:
+
+`qemu-system-x86_64 -enable-kvm -hda virtual-machine.img -cdrom /path/to/iso -m 4G -smp 4`
+
+To break this down: -enable-kvm uses the kernel virtual machine interface, which is a lot faster than default qemu. -hda is the disk drive, in this case, the one we created with qemu-img, virtual-machine.img. Then, we have -cdrom, which should point to the iso of the operating system we want to install. -m can be any amount of memory, but make sure you have enough. 4G is 4 gigabytes, 512M is 512 megabytes, etc. Now, we have -smp. This is how many cores you wish to give to the virtual machine. You can leave this out if you just want to use a single core.
+
+With that out of the way, go ahead and go through the steps to install the operating system on the virtual machine. 
+
 # Run the Program
 
 # Optional: Send me the Dump for Creative Sound Cards
