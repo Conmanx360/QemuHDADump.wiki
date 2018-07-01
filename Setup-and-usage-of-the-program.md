@@ -46,6 +46,27 @@ Now, run:
 
 And on your next boot, the sound card will be loaded with the pci-stub module. From here, we can now get to setting up qemu. To undo this, just edit the 'etc/default/grub' file, remove the added arguments, and run 'sudo update-grub' again.
 
+To bind the vfio module to the device, I use a script called vfio-bind.sh . Here's what it looks like:
+
+`modprobe vfio-pci
+
+for dev in "$@"; do
+        vendor=$(cat /sys/bus/pci/devices/$dev/vendor)
+        device=$(cat /sys/bus/pci/devices/$dev/device)
+        if [ -e /sys/bus/pci/devices/$dev/driver ]; then
+                echo $dev > /sys/bus/pci/devices/$dev/driver/unbind
+        fi
+        echo $vendor $device > /sys/bus/pci/drivers/vfio-pci/new_id
+done
+`
+You can use the script like this:
+
+`sudo ./vfio-bind.sh 0000:slot:number.from-above`
+
+So, in my case, where my slot number was '07:00.0' I would do:
+
+`sudo ./vfio-bind.sh 0000:07:00.0`
+
 # Setup qemu Virtual Machine
 
 
