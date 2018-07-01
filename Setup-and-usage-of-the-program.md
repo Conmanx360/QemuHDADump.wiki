@@ -69,7 +69,13 @@ So, in my case, where my slot number was '07:00.0' I would do:
 `sudo ./vfio-bind.sh 0000:07:00.0`
 
 # Setup qemu Virtual Machine
+Now, we're going to need to compile qemu with tracing support. This part isn't too difficult, the only difficulty is getting the dependencies necessary to build it. On Ubuntu, this isn't much of an issue, as you can just type:
 
+`sudo apt-get build-dep qemu`
+
+I don't know much about other distros, but I'm sure there's a similar system. If this is an issue, contact me, and I may be able to just send you my build.
+
+With that hopefully out of the way, now you should download the source code of qemu. It's available [here](https://www.qemu.org/). I'm currently using 2.12.0, but I'm sure any more recent version would work.
 
 # Run the Program
 
