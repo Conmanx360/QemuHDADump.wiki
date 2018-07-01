@@ -89,6 +89,8 @@ This will speed up the process quite a bit. Some people may already know this, b
 
 When that finishes, you have two options. You can either install it, with `sudo make install` or run it from the local directory x86_64-softmmu. I would recommend installing it for ease of use, but you don't have to.
 
+# Setting up a Virtual Machine
+If you already have a virtual machine setup, or already know how to do this, you can skip this part. This is for people who are new to using qemu from the command line.
 
 
 # Run the Program
