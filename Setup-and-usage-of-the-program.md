@@ -92,6 +92,11 @@ When that finishes, you have two options. You can either install it, with `sudo 
 # Setting up a Virtual Machine
 If you already have a virtual machine setup, or already know how to do this, you can skip this part. This is for people who are new to using qemu from the command line.
 
+First, we're going to want to create a hard drive image for our virtual machine. This can be accomplished with the program qemu-img. Here's the command I ran:
+
+`qemu-img create -f qcow2 virtual-machine.img 20G`
+
+This creates a 
 
 # Run the Program
 
