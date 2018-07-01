@@ -48,7 +48,8 @@ And on your next boot, the sound card will be loaded with the pci-stub module. F
 
 To bind the vfio module to the device, I use a script called vfio-bind.sh . Here's what it looks like:
 
-`modprobe vfio-pci
+`
+modprobe vfio-pci
 
 for dev in "$@"; do
         vendor=$(cat /sys/bus/pci/devices/$dev/vendor)
