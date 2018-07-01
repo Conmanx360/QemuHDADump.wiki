@@ -68,14 +68,28 @@ So, in my case, where my slot number was '07:00.0' I would do:
 
 `sudo ./vfio-bind.sh 0000:07:00.0`
 
-# Setup qemu Virtual Machine
+# Compiling qemu From Source
 Now, we're going to need to compile qemu with tracing support. This part isn't too difficult, the only difficulty is getting the dependencies necessary to build it. On Ubuntu, this isn't much of an issue, as you can just type:
 
 `sudo apt-get build-dep qemu`
 
 I don't know much about other distros, but I'm sure there's a similar system. If this is an issue, contact me, and I may be able to just send you my build.
 
-With that hopefully out of the way, now you should download the source code of qemu. It's available [here](https://www.qemu.org/). I'm currently using 2.12.0, but I'm sure any more recent version would work.
+With that hopefully out of the way, now you should download the source code of qemu. It's available [here](https://www.qemu.org/). I'm currently using 2.12.0, but I'm sure any more recent version would work. Once you download it, extract it into a folder using `tar -xvf insert-qemu-version-here.tar.xz`. 
+
+Inside the folder, we now need to configure what we are going to compile. This is accomplished by running the local configure script. For this program, since we need tracing, here's what that'll look like:
+
+`./configure --enable-trace-backends=log --target-list=x86_64-softmmu`
+
+This will compile for the x86_64 architecture, and with the trace-backend sent to stderr. After this, you'll want to run the `make` command, and if you have a multi-core system, run it with the argument -jn, with n being the number of cores/threads you have + 1. So, on my 4790k, which has 4 cores and a total of 8 threads, I would do:
+
+`make -j9`
+
+This will speed up the process quite a bit. Some people may already know this, but I didn't when I started, so I figure it's good info for those who haven't done this before. 
+
+When that finishes, you have two options. You can either install it, with `sudo make install` or run it from the local directory x86_64-softmmu. I would recommend installing it for ease of use, but you don't have to.
+
+
 
 # Run the Program
 
