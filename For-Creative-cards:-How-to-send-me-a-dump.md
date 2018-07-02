@@ -1,1 +1,3 @@
-Placeholderino, amigo.
+Take all the frame files from running QemuHDADump, put them into an archive, and send them to my email: conmanx360@gmail.com .
+
+Please send me what card you actually have, and then I should be able to get to work on figuring out how to setup your card. You will probably need to know how to compile your own kernel to test the modules I make, or you could just figure out how to compile modules for the kernel you're already on. 
