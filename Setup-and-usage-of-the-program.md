@@ -111,9 +111,19 @@ When it's finished, you'll want to change the startup command so the install CD 
 #!/bin/bash
 
 sudo qemu-system-x86_64 -enable-kvm -hda virtual-machine.img -m 4G -smp 4  -device vfio-pci,host=0000:07:00.0,x-no-mmap=true -trace events=/home/connor/Virtual\ \Machines/events.txt -monitor stdio
+```
 
+Now, let's break down the extra options. -device is for our vfio device, in this case the same sound card slot ID that we used in vfio-bind.sh. We want the option of x-no-mmap=true on that device, because if the device is mmap'd, we can't get the traces. This forces each access to be mapped through qemu, so it can be traced. Next, we have the -trace argument. This should point to a file that's laid out like this:
 
 ```
+-vfio_region_read
+vfio_region_write
+```
+Now, this is just an example, because you really only need vfio_region_write for this program. But basically, you put any traces that you want to see come out of stderr in this file, and if you want a trace in the file, but want it to be ignored, put a '-' before it, like vfio_region_read above.
+
+Lastly, we have the argument -monitor stdio, which sends the qemu monitor output to stdio. This monitor is used to send commands to qemu to dump the memory in the CORB buffer, which contains the HDA verbs that we want.
+
+So, with that all setup, start your virtual machine, install the drivers for your sound card, and then, we'll move onto actually getting the verbs.
 
 # Run the Program
 
