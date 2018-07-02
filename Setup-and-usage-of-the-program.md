@@ -127,8 +127,16 @@ So, with that all setup, start your virtual machine, install the drivers for you
 
 # Run the Program
 
-Now, with your virtual machine setup and the drivers for your sound card installed, we can begin the process of actually using the program. Download the program, and put it into the same directory as your virtual machine startup script. Now, check what virtual terminal you are on, like this:
+Now, with your virtual machine setup and the drivers for your sound card installed, we can begin the process of actually using the program. Download the program, and put it into the same directory as your virtual machine startup script. Now, check what virtual terminal you are on using the command `tty`, like this:
 ![](https://i.imgur.com/GITcPDG.png)
+
+As you can see, I am on `/dev/pts/5`. This will be the terminal that QemuHDADump will send the dump commands to. Now, with that, you can begin running the program like this:
+
+`sudo ./script-for-qemu.sh 2>&1 >/dev/null | ./QemuHDADump /dev/pts/5`
+
+Breaking this down, first, the 'script-for-qemu' is your startup script, or you can just use the startup commands yourself, but they get pretty lengthy. `2>&1 >/dev/null` redirects stderr, which is where the logs are, to stdout, and redirects stdout to /dev/null so it doesn't clutter up QemuHDADump's input. Next, the output of qemu's stderr is piped into the input of QemuHDADump, and QemuHDADump is given the address of the current terminal to write commands back to.
+
+As this runs, you should begin seeing files named 'frame00' and up begin to popup in the folder you ran it from. These are the CORB and RIRB buffer dumps. 
 
 # Optional: Send me the Dump for Creative Sound Cards
 Here's the page on how to send me a dump [page](https://github.com/Conmanx360/QemuHDADump/wiki/For-Creative-cards:-How-to-send-me-a-dump)
