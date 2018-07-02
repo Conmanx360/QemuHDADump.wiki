@@ -127,5 +127,8 @@ So, with that all setup, start your virtual machine, install the drivers for you
 
 # Run the Program
 
+Now, with your virtual machine setup and the drivers for your sound card installed, we can begin the process of actually using the program. Download the program, and put it into the same directory as your virtual machine startup script. Now, check what virtual terminal you are on, like this:
+![](https://i.imgur.com/GITcPDG.png)
+
 # Optional: Send me the Dump for Creative Sound Cards
 Here's the page on how to send me a dump [page](https://github.com/Conmanx360/QemuHDADump/wiki/For-Creative-cards:-How-to-send-me-a-dump)
