@@ -105,6 +105,15 @@ Now, to startup qemu, you'll need an iso for the operating system that you plan 
 To break this down: -enable-kvm uses the kernel virtual machine interface, which is a lot faster than default qemu. -hda is the disk drive, in this case, the one we created with qemu-img, virtual-machine.img. Then, we have -cdrom, which should point to the iso of the operating system we want to install. -m can be any amount of memory, but make sure you have enough. 4G is 4 gigabytes, 512M is 512 megabytes, etc. Now, we have -smp. This is how many cores you wish to give to the virtual machine. You can leave this out if you just want to use a single core.
 
 With that out of the way, go ahead and go through the steps to install the operating system on the virtual machine. 
+When it's finished, you'll want to change the startup command so the install CD is no longer present. I'd suggest making a startup script, for example, I've named mine startvm.sh. Here's what it looks like:
+
+```
+#!/bin/bash
+
+sudo qemu-system-x86_64 -enable-kvm -hda virtual-machine.img -m 4G -smp 4  -device vfio-pci,host=0000:07:00.0,x-no-mmap=true -trace events=/home/connor/Virtual\ \Machines/events.txt -monitor stdio
+
+
+```
 
 # Run the Program
 
