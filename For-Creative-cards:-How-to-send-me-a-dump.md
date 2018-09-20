@@ -1,3 +1,7 @@
+I went out and bought all the ca0132 cards, so I now have dumps for the ZxR, AE-5, and Recon3D. I'll leave this up in case people want to try it themselves or something, but I no longer need anymore dumps.
+
+
+# OLD GUIDE
 Here's a guide I wrote awhile ago for how to do the dumps:
 
 First, before you capture, you need to make sure that Crystalvoice and Prostudio are disabled before. So boot into Windows and turn them off if they're on.
